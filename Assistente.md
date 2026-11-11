@@ -1,0 +1,66 @@
+# Assistente
+
+L'assistente è **facoltativo** ed è **spento** finché non lo attivi in **Assistente → Impostazioni dell'assistente…**: spunta *Attiva l'assistente*, scegli il servizio e premi **Prova connessione** per verificare che funzioni.
+
+## Servizi
+| Servizio | Cosa serve | Dove va il testo |
+|---|---|---|
+| **Assistente locale** | niente: AppPad scarica il modello una volta sola | resta sul PC |
+| **Claude** (Anthropic) | una chiave API, uso a consumo | Anthropic |
+| **Claude Code** | Claude Code installato sul PC, con il login fatto; il tuo abbonamento Claude | Anthropic |
+| **Compatibile OpenAI** | indirizzo, modello e (se serve) chiave API | il servizio scelto; resta sul PC con Ollama o LM Studio |
+
+### Assistente locale
+- AppPad scarica su richiesta il modello [Qwen3.5](https://huggingface.co/Qwen) di Alibaba (licenza Apache 2.0): **4B** (circa 2,6 GB) o **2B** (circa 1,2 GB, consigliato per i PC con meno di 16 GB di RAM), e [llama.cpp](https://github.com/ggml-org/llama.cpp) (licenza MIT). Ogni file è verificato con la sua impronta SHA-256; il download si può fermare e riprendere.
+- Puoi anche usare un tuo modello di chat in formato `.gguf` (*Scegli un file .gguf…*).
+- **Esecuzione**: sul processore (CPU) o sulla scheda grafica (GPU, Vulkan). *Misura la velocità* prova entrambi e sceglie la GPU solo se è almeno del 30% più veloce.
+- Si avvia quando serve e si chiude da solo dopo 5 minuti di inattività.
+- *Cancella i file…* libera lo spazio occupato.
+
+### Claude
+Crea una chiave nella [console di Anthropic](https://console.anthropic.com/settings/keys) e incollala. Modello predefinito: `claude-opus-5-5`; puoi scegliere anche Sonnet o Haiku, e l'**impegno** (basso è più veloce ed economico, alto più accurato).
+
+### Claude Code
+Se sul PC c'è [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) e hai fatto il login con il tuo account Claude, AppPad può usare il tuo **abbonamento** al posto di una chiave API. È pensato per **uso personale**.
+
+AppPad avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, in una cartella vuota: riceve solo il testo su cui lavora l'assistente. Modello: predefinito di Claude Code, `opus`, `sonnet` o `haiku`. L'uso rientra nei limiti del tuo abbonamento.
+
+### Servizio compatibile OpenAI
+Nell'elenco degli indirizzi trovi OpenAI, Qwen (Alibaba Cloud), OpenRouter, Ollama e LM Studio sul PC. Con **Elenca** vedi i modelli disponibili. Per Ollama e LM Studio la chiave non serve.
+
+Le chiavi API restano sul PC, cifrate con la protezione dati di Windows (DPAPI): le legge solo il tuo utente Windows.
+
+## Azioni sul testo
+Dal menu **Assistente** o dal tasto destro nell'editor:
+
+| Azione | Risultato |
+|---|---|
+| **Correggi ortografia e grammatica** (`F7`) | al posto del testo |
+| **Riformula in modo più chiaro** | al posto del testo |
+| **Più formale**, **Più breve** | al posto del testo |
+| **Traduci in italiano**, **Traduci in inglese** | al posto del testo |
+| **Riassumi**, **Spiega** | in una nuova scheda |
+
+- Lavorano sulla **selezione**, oppure su tutto il documento se non hai selezionato nulla.
+- Il risultato compare mentre viene scritto e si annulla con un solo `Ctrl+Z`.
+- `Esc` (o *Assistente → Ferma*) interrompe e rimette il testo com'era.
+
+### Testi lunghi
+L'assistente divide da solo i testi lunghi in parti, tagliando di preferenza a fine paragrafo, e le elabora una dopo l'altra; prima di cominciare dice quante parti saranno.
+- Per correggere, riformulare e tradurre, ogni parte prende il posto di quella originale appena è pronta. Con `Esc` le parti finite restano e il resto rimane com'era; `Ctrl+Z` riporta tutto il testo originale.
+- *Riassumi* e *Spiega* prendono appunti su ogni parte e poi scrivono il risultato dagli appunti.
+- Limite: 2 milioni di caratteri. Con l'assistente locale ogni parte può richiedere qualche minuto.
+
+## Chiedi all'assistente
+`F1` (oppure `Ctrl+K`, o il pulsante **Chiedi all'assistente** a destra della barra dei menu) apre un pannello di conversazione **a lato o sotto** l'editor.
+
+- L'assistente **legge le schede aperte**, non serve incollare nulla. Con **Legge:** scegli:
+  - la scheda attiva o il testo selezionato (predefinito), più le schede che **nomini nella domanda** ("confronta con note.txt");
+  - tutte le schede aperte;
+  - solo i nomi delle schede.
+- Se la scheda è troppo lunga, l'assistente cerca i passaggi che contengono le parole della domanda (le frasi "tra virgolette" sono cercate così come sono) e li legge insieme alla parte intorno al cursore. Per domande generiche ("riassumi in breve") legge il documento a parti.
+- La conversazione continua: puoi fare domande successive.
+- La risposta si **inserisce** al cursore, **sostituisce** la selezione, va in una **nuova scheda** o si **copia**.
+
+## Privacy
+La prima volta che usi un servizio in rete (Claude, Claude Code o un servizio compatibile OpenAI) AppPad chiede conferma prima di inviare il testo. Viene inviato solo il testo su cui lavora l'assistente e le domande che scrivi, e valgono le condizioni di quel servizio. Con l'assistente locale il testo non esce dal PC: Internet serve solo per scaricare il modello e llama.cpp.
