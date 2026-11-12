@@ -1,6 +1,10 @@
-# AppPad
+**Italiano** · [English](English)
 
-**AppPad** è un blocco note a schede per Windows 10/11, veloce anche con file di centinaia di MB, che riapre le schede (anche quelle non salvate) dove le avevi lasciate.
+# CorbolPad
+
+> **Prima si chiamava AppPad** (fino alla versione 1.0.4). Chi ha AppPad installato riceve CorbolPad con il normale aggiornamento, con impostazioni e schede aperte (anche quelle non salvate): vedi [[Passaggio da AppPad a CorbolPad|Installazione#passaggio-da-apppad-a-corbolpad]].
+
+**CorbolPad** è un blocco note a schede per Windows 10/11, veloce anche con file di centinaia di MB, che riapre le schede (anche quelle non salvate) dove le avevi lasciate.
 
 - schede come in Notepad++, con riordino, elenco e riapertura dell'ultima chiusa
 - file grandi letti in background: 300 MB in circa un secondo
@@ -14,7 +18,7 @@
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo. Non servono permessi di amministratore.
 
-**[⬇ Scarica l'ultima versione](https://github.com/corbolma/AppPad/releases/latest)**
+**[⬇ Scarica l'ultima versione](https://github.com/corbolma/CorbolPad/releases/latest)**
 
 ## Pagine
 - [[Installazione]]: installare, aggiornare, disinstallare, installazione silenziosa
@@ -24,4 +28,4 @@ Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di
 - [[Lingue e traduzioni|Lingue-e-traduzioni]]: cambiare lingua e aggiungere una traduzione
 - [[Compilare e rilasciare|Compilare-e-rilasciare]]: per chi vuole modificare il codice
 
-Hai trovato un problema o hai un'idea? [Apri una segnalazione](https://github.com/corbolma/AppPad/issues).
+Hai trovato un problema o hai un'idea? [Apri una segnalazione](https://github.com/corbolma/CorbolPad/issues).

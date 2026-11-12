@@ -14,7 +14,7 @@ La barra dei menu ha: **File**, **Modifica**, **Cerca**, **Assistente**, **Visua
 **Una sola finestra**: i file aperti con doppio clic, *Apri con* o trascinandoli sulla finestra si aggiungono come schede alla finestra già aperta.
 
 ## Sessione
-Alla chiusura AppPad **non chiede nulla**, come il Blocco note di Windows 11. Alla riapertura ritrovi tutte le schede, il cursore dov'era e anche il testo **non salvato**: sia le schede senza titolo sia i file modificati e non ancora salvati.
+Alla chiusura CorbolPad **non chiede nulla**, come il Blocco note di Windows 11. Alla riapertura ritrovi tutte le schede, il cursore dov'era e anche il testo **non salvato**: sia le schede senza titolo sia i file modificati e non ancora salvati.
 
 - Le schede si caricano solo quando le apri, così l'avvio resta immediato.
 - Ogni 30 secondi viene salvata una copia di sicurezza, nel caso il PC si spenga all'improvviso. I documenti oltre 64 MB vengono salvati solo alla chiusura.
@@ -26,11 +26,11 @@ Il file viene letto in background con una barra di avanzamento e il tasto **Annu
 ## Salvataggio sicuro
 Il salvataggio scrive prima un file temporaneo nella stessa cartella e poi sostituisce l'originale: se qualcosa va storto a metà (disco pieno, chiavetta rimossa), il file originale resta intatto.
 
-Se un file aperto viene **modificato da un altro programma**, AppPad lo segnala e propone di ricaricarlo. *File → Ricarica dal disco* lo ricarica a mano.
+Se un file aperto viene **modificato da un altro programma**, CorbolPad lo segnala e propone di ricaricarlo. *File → Ricarica dal disco* lo ricarica a mano.
 
 ## Codifiche e fine riga
-- AppPad riconosce **UTF-8** (con e senza BOM), **UTF-16 LE/BE** e **ANSI**. Dal menu **Codifica** o dalla barra di stato scegli con quale codifica salvare, oppure **riapri** il file con un'altra codifica se i caratteri accentati appaiono sbagliati.
-- Se un carattere non esiste nella codifica scelta (per esempio un emoji in ANSI), AppPad lo dice prima di salvare.
+- CorbolPad riconosce **UTF-8** (con e senza BOM), **UTF-16 LE/BE** e **ANSI**. Dal menu **Codifica** o dalla barra di stato scegli con quale codifica salvare, oppure **riapri** il file con un'altra codifica se i caratteri accentati appaiono sbagliati.
+- Se un carattere non esiste nella codifica scelta (per esempio un emoji in ANSI), CorbolPad lo dice prima di salvare.
 - **Fine riga** Windows (CRLF), Unix (LF) e Mac (CR): riconosciuti all'apertura, si convertono da *Codifica → Fine riga*.
 
 ## Cerca e sostituisci
@@ -69,4 +69,4 @@ Opzioni: **Aa** maiuscole/minuscole, **ab|** parola intera, **.\*** espressione 
 ## Menu ?
 - **Lingua / Language**: vedi [[Lingue e traduzioni|Lingue-e-traduzioni]]
 - **Controlla aggiornamenti** e **Aggiorna automaticamente**: vedi [[Installazione]]
-- **Informazioni su AppPad**: versione, licenza e componenti usati
+- **Informazioni su CorbolPad**: versione, licenza e componenti usati

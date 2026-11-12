@@ -1,0 +1,66 @@
+# Assistant
+
+The assistant is **optional** and stays **off** until you turn it on in **Assistant → Assistant settings…**: check *Turn on the assistant*, choose the service and press **Test connection** to verify that it works.
+
+## Services
+| Service | What you need | Where the text goes |
+|---|---|---|
+| **Local assistant** | nothing: CorbolPad downloads the model once | stays on the PC |
+| **Claude** (Anthropic) | an API key, pay-as-you-go | Anthropic |
+| **Claude Code** | Claude Code installed on the PC, signed in; your Claude subscription | Anthropic |
+| **OpenAI compatible** | address, model and (if needed) API key | the chosen service; stays on the PC with Ollama or LM Studio |
+
+### Local assistant
+- On request CorbolPad downloads Alibaba's [Qwen3.5](https://huggingface.co/Qwen) model (Apache 2.0 license): **4B** (about 2.6 GB) or **2B** (about 1.2 GB, recommended for PCs with less than 16 GB of RAM), and [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT license). Every file is verified with its SHA-256 fingerprint; the download can be stopped and resumed.
+- You can also use your own chat model in `.gguf` format (*Choose a .gguf file…*).
+- **Runs on**: the processor (CPU) or the graphics card (GPU, Vulkan). *Measure speed* tries both and picks the GPU only if it is at least 30% faster.
+- It starts when needed and closes by itself after 5 minutes of inactivity.
+- *Delete the files…* frees the space used.
+
+### Claude
+Create a key in the [Anthropic console](https://console.anthropic.com/settings/keys) and paste it. Default model: `claude-opus-5-5`; you can also choose Sonnet or Haiku, and the **effort** (low is faster and cheaper, high more accurate).
+
+### Claude Code
+If [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) is on the PC and you are signed in with your Claude account, CorbolPad can use your **subscription** instead of an API key. It is meant for **personal use**.
+
+CorbolPad runs `claude -p` **without tools** (it cannot read files or run commands), without MCP servers and without saving the session, in an empty folder: it only receives the text the assistant works on. Model: Claude Code's default, `opus`, `sonnet` or `haiku`. Usage counts toward your subscription limits.
+
+### OpenAI-compatible service
+The address list includes OpenAI, Qwen (Alibaba Cloud), OpenRouter, Ollama and LM Studio on the PC. **List** shows the available models. Ollama and LM Studio need no key.
+
+API keys stay on the PC, encrypted with Windows data protection (DPAPI): only your Windows user can read them.
+
+## Text actions
+From the **Assistant** menu or by right-clicking in the editor:
+
+| Action | Result |
+|---|---|
+| **Fix spelling and grammar** (`F7`) | replaces the text |
+| **Rewrite more clearly** | replaces the text |
+| **More formal**, **Shorter** | replaces the text |
+| **Translate to Italian**, **Translate to English** | replaces the text |
+| **Summarize**, **Explain** | in a new tab |
+
+- They work on the **selection**, or on the whole document if nothing is selected.
+- The result appears as it is written and is undone with a single `Ctrl+Z`.
+- `Esc` (or *Assistant → Stop*) interrupts and puts the text back as it was.
+
+### Long texts
+The assistant splits long texts into parts by itself, preferably at the end of a paragraph, and processes them one after the other; before starting it says how many parts there will be.
+- To fix, rewrite and translate, each part replaces the original as soon as it is ready. With `Esc` the finished parts stay and the rest remains as it was; `Ctrl+Z` brings back the whole original text.
+- *Summarize* and *Explain* take notes on each part and then write the result from the notes.
+- Limit: 2 million characters. With the local assistant each part can take a few minutes.
+
+## Ask the assistant
+`F1` (or `Ctrl+K`, or the **Ask the assistant** button on the right of the menu bar) opens a conversation panel **beside or below** the editor.
+
+- The assistant **reads the open tabs**, no need to paste anything. With **Reads:** choose:
+  - the active tab or the selected text (default), plus the tabs you **name in the question** ("compare with notes.txt");
+  - all open tabs;
+  - only the tab names.
+- If the tab is too long, the assistant looks for the passages containing the words of the question (phrases "in quotes" are searched as they are) and reads them together with the part around the cursor. For general questions ("summarize briefly") it reads the document in parts.
+- The conversation continues: you can ask follow-up questions.
+- The answer can be **inserted** at the cursor, **replace** the selection, go to a **new tab** or be **copied**.
+
+## Privacy
+The first time you use an online service (Claude, Claude Code or an OpenAI-compatible service) CorbolPad asks for confirmation before sending the text. Only the text the assistant works on and the questions you write are sent, and that service's terms apply. With the local assistant the text does not leave the PC: the Internet is needed only to download the model and llama.cpp.

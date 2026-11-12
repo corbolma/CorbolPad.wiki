@@ -5,13 +5,13 @@ L'assistente è **facoltativo** ed è **spento** finché non lo attivi in **Assi
 ## Servizi
 | Servizio | Cosa serve | Dove va il testo |
 |---|---|---|
-| **Assistente locale** | niente: AppPad scarica il modello una volta sola | resta sul PC |
+| **Assistente locale** | niente: CorbolPad scarica il modello una volta sola | resta sul PC |
 | **Claude** (Anthropic) | una chiave API, uso a consumo | Anthropic |
 | **Claude Code** | Claude Code installato sul PC, con il login fatto; il tuo abbonamento Claude | Anthropic |
 | **Compatibile OpenAI** | indirizzo, modello e (se serve) chiave API | il servizio scelto; resta sul PC con Ollama o LM Studio |
 
 ### Assistente locale
-- AppPad scarica su richiesta il modello [Qwen3.5](https://huggingface.co/Qwen) di Alibaba (licenza Apache 2.0): **4B** (circa 2,6 GB) o **2B** (circa 1,2 GB, consigliato per i PC con meno di 16 GB di RAM), e [llama.cpp](https://github.com/ggml-org/llama.cpp) (licenza MIT). Ogni file è verificato con la sua impronta SHA-256; il download si può fermare e riprendere.
+- CorbolPad scarica su richiesta il modello [Qwen3.5](https://huggingface.co/Qwen) di Alibaba (licenza Apache 2.0): **4B** (circa 2,6 GB) o **2B** (circa 1,2 GB, consigliato per i PC con meno di 16 GB di RAM), e [llama.cpp](https://github.com/ggml-org/llama.cpp) (licenza MIT). Ogni file è verificato con la sua impronta SHA-256; il download si può fermare e riprendere.
 - Puoi anche usare un tuo modello di chat in formato `.gguf` (*Scegli un file .gguf…*).
 - **Esecuzione**: sul processore (CPU) o sulla scheda grafica (GPU, Vulkan). *Misura la velocità* prova entrambi e sceglie la GPU solo se è almeno del 30% più veloce.
 - Si avvia quando serve e si chiude da solo dopo 5 minuti di inattività.
@@ -21,9 +21,9 @@ L'assistente è **facoltativo** ed è **spento** finché non lo attivi in **Assi
 Crea una chiave nella [console di Anthropic](https://console.anthropic.com/settings/keys) e incollala. Modello predefinito: `claude-opus-5-5`; puoi scegliere anche Sonnet o Haiku, e l'**impegno** (basso è più veloce ed economico, alto più accurato).
 
 ### Claude Code
-Se sul PC c'è [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) e hai fatto il login con il tuo account Claude, AppPad può usare il tuo **abbonamento** al posto di una chiave API. È pensato per **uso personale**.
+Se sul PC c'è [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) e hai fatto il login con il tuo account Claude, CorbolPad può usare il tuo **abbonamento** al posto di una chiave API. È pensato per **uso personale**.
 
-AppPad avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, in una cartella vuota: riceve solo il testo su cui lavora l'assistente. Modello: predefinito di Claude Code, `opus`, `sonnet` o `haiku`. L'uso rientra nei limiti del tuo abbonamento.
+CorbolPad avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, in una cartella vuota: riceve solo il testo su cui lavora l'assistente. Modello: predefinito di Claude Code, `opus`, `sonnet` o `haiku`. L'uso rientra nei limiti del tuo abbonamento.
 
 ### Servizio compatibile OpenAI
 Nell'elenco degli indirizzi trovi OpenAI, Qwen (Alibaba Cloud), OpenRouter, Ollama e LM Studio sul PC. Con **Elenca** vedi i modelli disponibili. Per Ollama e LM Studio la chiave non serve.
@@ -63,4 +63,4 @@ L'assistente divide da solo i testi lunghi in parti, tagliando di preferenza a f
 - La risposta si **inserisce** al cursore, **sostituisce** la selezione, va in una **nuova scheda** o si **copia**.
 
 ## Privacy
-La prima volta che usi un servizio in rete (Claude, Claude Code o un servizio compatibile OpenAI) AppPad chiede conferma prima di inviare il testo. Viene inviato solo il testo su cui lavora l'assistente e le domande che scrivi, e valgono le condizioni di quel servizio. Con l'assistente locale il testo non esce dal PC: Internet serve solo per scaricare il modello e llama.cpp.
+La prima volta che usi un servizio in rete (Claude, Claude Code o un servizio compatibile OpenAI) CorbolPad chiede conferma prima di inviare il testo. Viene inviato solo il testo su cui lavora l'assistente e le domande che scrivi, e valgono le condizioni di quel servizio. Con l'assistente locale il testo non esce dal PC: Internet serve solo per scaricare il modello e llama.cpp.

@@ -5,7 +5,7 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 ## File
 | File | Contenuto |
 |---|---|
-| `AppPad.cs` | avvio, istanza unica, impostazioni, utilità |
+| `CorbolPad.cs` | avvio, istanza unica, impostazioni, utilità |
 | `MainForm.cs` | finestra, menu, schede, sessione, ricerca |
 | `TabStrip.cs` | barra delle schede |
 | `Document.cs` | lettura e scrittura dei file, codifiche, fine riga |
@@ -19,15 +19,16 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 | `AiDownloader.cs` | catalogo dei modelli e download verificato di modello e llama.cpp |
 | `AiSettingsForm.cs` | finestra delle impostazioni dell'assistente |
 | `Updater.cs` | aggiornamento automatico da GitHub |
-| `Setup.cs` | l'installer, che contiene `AppPad.exe` come risorsa |
+| `Setup.cs` | l'installer, che contiene `CorbolPad.exe` come risorsa |
 | `Version.cs` | versione condivisa da app e installer |
+| `OldApp.cs` | passaggio dal nome precedente (AppPad): sposta i dati e toglie la vecchia installazione |
 | `Lang.cs` | lingua dell'interfaccia (`L.T`, `L.F`), condiviso da app e installer |
 | `lang\*.txt` | traduzioni, incorporate automaticamente dalla build; vedi [[Lingue e traduzioni|Lingue-e-traduzioni]] |
 | `scintilla\` | `Scintilla.dll` 5.6.9 (64 bit) con la sua licenza |
 | `lang-check.ps1` | rigenera `lang\_template.txt` e controlla le traduzioni |
-| `make-icon.ps1` | genera `apppad.ico` |
-| `build.bat` | compila `AppPad.exe` |
-| `build-installer.bat` | compila app + installer in `dist\AppPad-Setup-X.Y.Z.exe` |
+| `make-icon.ps1` | genera `corbolpad.ico` |
+| `build.bat` | compila `CorbolPad.exe` |
+| `build-installer.bat` | compila app + installer in `dist\CorbolPad-Setup-X.Y.Z.exe` |
 | `bump-version.ps1` | aggiorna la versione in `Version.cs` |
 
 ## Compilare
@@ -35,7 +36,7 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 build.bat
 build-installer.bat
 ```
-Chiudi AppPad prima di compilare, altrimenti l'exe è bloccato.
+Chiudi CorbolPad prima di compilare, altrimenti l'exe è bloccato.
 
 Ogni testo visibile va scritto con `L.T("italiano", "english")` (o `L.F(...)` con segnaposto `{0}`); dopo aver aggiunto o cambiato testi, lancia `lang-check.ps1`.
 
@@ -49,12 +50,12 @@ Alla fine stampa la riga `SHA-256: ...` dell'installer e la scrive anche in `dis
 
 ## Pubblicare una release
 ```bat
-git commit -am "AppPad 1.0.4: ..."
+git commit -am "CorbolPad 1.0.4: ..."
 git push
-gh release create v1.0.4 dist\AppPad-Setup-1.0.4.exe --title "AppPad 1.0.4" --notes-file dist\release-notes-1.0.4.md
+gh release create v1.0.4 dist\CorbolPad-Setup-1.0.4.exe --title "CorbolPad 1.0.4" --notes-file dist\release-notes-1.0.4.md
 ```
-Le note della release **devono contenere** la riga `SHA-256: ...`: l'aggiornamento automatico scarica l'installer solo se l'impronta coincide, altrimenti si limita ad aprire la pagina della release. Il tag deve essere `vX.Y.Z` e l'installer allegato deve chiamarsi `AppPad-Setup-X.Y.Z.exe`.
+Le note della release **devono contenere** la riga `SHA-256: ...`: l'aggiornamento automatico scarica l'installer solo se l'impronta coincide, altrimenti si limita ad aprire la pagina della release. Il tag deve essere `vX.Y.Z` e l'installer allegato deve chiamarsi `CorbolPad-Setup-X.Y.Z.exe`.
 
 ## Componenti di terze parti
-- [Scintilla](https://www.scintilla.org) di Neil Hodgson, incorporato nell'exe (licenza in stile MIT/ISC). Per aggiornarlo vedi [`scintilla/README.md`](https://github.com/corbolma/AppPad/blob/main/scintilla/README.md).
+- [Scintilla](https://www.scintilla.org) di Neil Hodgson, incorporato nell'exe (licenza in stile MIT/ISC). Per aggiornarlo vedi [`scintilla/README.md`](https://github.com/corbolma/CorbolPad/blob/main/scintilla/README.md).
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) e [Qwen3.5](https://huggingface.co/Qwen) (Apache 2.0): **non** sono inclusi, vengono scaricati solo se l'utente sceglie l'assistente locale. Versioni e impronte SHA-256 sono fissate in `AiDownloader.cs`.
