@@ -62,5 +62,21 @@ The assistant splits long texts into parts by itself, preferably at the end of a
 - The conversation continues: you can ask follow-up questions.
 - The answer can be **inserted** at the cursor, **replace** the selection, go to a **new tab** or be **copied**.
 
+### Web pages
+Paste the address of a page in the panel (`https://…` or `www.…`):
+
+| You write | What happens |
+|---|---|
+| the address alone, or "transcribe https://…", "open…", "copy the text of…" | the text of the page opens in a **new tab** named after the page title, with the address on the first line. No assistant needed (it works even when it is off). |
+| "summarize https://…", "translate into Italian…", "list the points of…", "what does … say" | the assistant **reads the page** and answers. A page that is too long is read in parts, taking notes, and the answer comes from the notes. |
+
+- After the answer, the **Page in tab** button opens the page in a new tab.
+- CorbolPad keeps the **main text** of the page and removes menus, cookie notices, hidden elements and footers.
+- With an address in the question, the assistant gets only the names of the open tabs (the room goes to the page), plus any tab you name ("compare with notes.txt").
+- For a follow-up question on the same page, paste the address again, or open the page in a tab and ask about that tab.
+- Pages that build their text with JavaScript (the panel says so) and pages that need a login or a subscription cannot be read.
+
 ## Privacy
 The first time you use an online service (Claude, Claude Code or an OpenAI-compatible service) CorbolPad asks for confirmation before sending the text. Only the text the assistant works on and the questions you write are sent, and that service's terms apply. With the local assistant the text does not leave the PC: the Internet is needed only to download the model and llama.cpp.
+
+Web pages are downloaded by CorbolPad from your PC, only when you paste an address in the panel; nothing of yours is sent to the site. With an online service, the text of the page is then sent to that service like the rest of the question.

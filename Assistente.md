@@ -62,5 +62,21 @@ L'assistente divide da solo i testi lunghi in parti, tagliando di preferenza a f
 - La conversazione continua: puoi fare domande successive.
 - La risposta si **inserisce** al cursore, **sostituisce** la selezione, va in una **nuova scheda** o si **copia**.
 
+### Pagine web
+Incolla nel pannello l'indirizzo di una pagina (`https://…` oppure `www.…`):
+
+| Scrivi | Cosa succede |
+|---|---|
+| l'indirizzo da solo, oppure "trascrivi https://…", "apri…", "copia il testo di…" | il testo della pagina si apre in una **nuova scheda**, chiamata col titolo della pagina, con l'indirizzo in prima riga. Non serve l'assistente (funziona anche se è spento). |
+| "riassumi https://…", "traduci in inglese…", "elenca i punti di…", "cosa dice…" | l'assistente **legge la pagina** e risponde. Se è troppo lunga la legge a parti prendendo appunti, poi risponde dagli appunti. |
+
+- Dopo la risposta compare il pulsante **Pagina in scheda**, che apre la pagina letta in una nuova scheda.
+- CorbolPad tiene il **testo principale** della pagina e toglie menu, avvisi dei cookie, elementi nascosti e piè di pagina.
+- Con un indirizzo nella domanda, delle schede aperte l'assistente riceve solo i nomi (lo spazio serve alla pagina), più quelle che nomini ("confronta con note.txt").
+- Per una domanda successiva sulla stessa pagina incolla di nuovo l'indirizzo, oppure apri la pagina in una scheda e fai le domande su quella.
+- Non si possono leggere le pagine che creano il testo con JavaScript (il pannello lo dice) né quelle che richiedono l'accesso o un abbonamento.
+
 ## Privacy
 La prima volta che usi un servizio in rete (Claude, Claude Code o un servizio compatibile OpenAI) CorbolPad chiede conferma prima di inviare il testo. Viene inviato solo il testo su cui lavora l'assistente e le domande che scrivi, e valgono le condizioni di quel servizio. Con l'assistente locale il testo non esce dal PC: Internet serve solo per scaricare il modello e llama.cpp.
+
+Le pagine web le scarica CorbolPad dal tuo PC, solo quando incolli un indirizzo nel pannello; al sito non viene inviato nulla di tuo. Con un servizio in rete, il testo della pagina viene poi inviato a quel servizio come il resto della domanda.
