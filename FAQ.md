@@ -43,8 +43,11 @@ If llama.cpp closes suddenly several times in a row (graphics card driver, low m
 ### Can I use my Claude subscription instead of an API key?
 Yes, if Claude Code is on the PC and you are signed in: in **Assistant settings** choose **Claude Code**. It is meant for personal use; if it is not found, the window says it is not installed. See [[Assistant|Assistant#claude-code]].
 
+### I have two Claude subscriptions on different accounts: can I choose which one to use?
+Yes: in **Assistant settings**, under Claude Code, the **Account** row chooses the login. *Add…* creates a second account and opens Claude Code to log in; *Log in again…* redoes the login of the chosen account. The email of the account in use is shown in the list. See [[Assistant|Assistant#several-claude-code-accounts]].
+
 ### "Claude Code closed without answering"
-Usually the sign-in has expired: open a terminal, run `claude` and sign in again, then press **Test connection** again.
+Usually the sign-in has expired: open a terminal, run `claude` and sign in again, then press **Test connection** again. If you use an account other than the default one, press **Log in again…** under Claude Code instead.
 
 ### The assistant did not read the whole file
 With very long files the *Ask the assistant* panel reads the passages containing the words of the question and the part around the cursor. To get an answer about a specific point, use words that appear in the text, put a phrase "in quotes" or **select** the part you care about.

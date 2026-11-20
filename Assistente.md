@@ -25,6 +25,14 @@ Se sul PC c'è [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) 
 
 CorbolPad avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, in una cartella vuota: riceve solo il testo su cui lavora l'assistente. Modello: predefinito di Claude Code, `opus`, `sonnet` o `haiku`. L'uso rientra nei limiti del tuo abbonamento.
 
+#### Più account Claude Code
+Se hai due abbonamenti con due utenze diverse, la riga **Account** sotto il modello sceglie con quale login gira Claude Code in CorbolPad (dalla versione 1.3.0):
+- **Predefinito**: l'account con cui hai fatto il login in Claude Code, lo stesso del terminale;
+- **Aggiungi…**: scrivi un nome (es. `lavoro`); CorbolPad crea la cartella `%USERPROFILE%\.claude-lavoro` e apre Claude Code in una finestra: fai il login con l'altra utenza e chiudi la finestra. Riaprendo l'elenco compare l'email;
+- **Accedi di nuovo…**: riapre Claude Code sull'account scelto per rifare il login o cambiare utenza (scrivi `/login`). Se il browser entra con l'account sbagliato, esci da claude.ai o apri il link in una finestra in incognito.
+
+Ogni account è una cartella di configurazione di Claude Code (variabile `CLAUDE_CONFIG_DIR`, impostata solo per il `claude -p` di CorbolPad): le cartelle sono condivise con le altre app Corbol e ogni app ricorda la sua scelta. L'email dell'account in uso si vede nel menu *Account*, nell'intestazione del pannello dell'assistente ("Assistente · Claude Code · email") e nella riga "sta scrivendo…"; se il login non è fatto c'è scritto "login non fatto". L'email non viene mandata all'assistente.
+
 ### Servizio compatibile OpenAI
 Nell'elenco degli indirizzi trovi OpenAI, Qwen (Alibaba Cloud), OpenRouter, Ollama e LM Studio sul PC. Con **Elenca** vedi i modelli disponibili. Per Ollama e LM Studio la chiave non serve.
 

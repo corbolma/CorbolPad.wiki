@@ -43,8 +43,11 @@ Se llama.cpp si chiude all'improvviso più volte di seguito (driver della scheda
 ### Posso usare il mio abbonamento Claude invece di una chiave API?
 Sì, se sul PC c'è Claude Code e hai fatto il login: in **Impostazioni dell'assistente** scegli **Claude Code**. È pensato per uso personale; se non lo trova, la finestra dice che non è installato. Vedi [[Assistente|Assistente#claude-code]].
 
+### Ho due abbonamenti Claude con utenze diverse: posso scegliere quale usare?
+Sì: in **Impostazioni dell'assistente**, sotto Claude Code, la riga **Account** sceglie il login. *Aggiungi…* crea un secondo account e apre Claude Code per il login; *Accedi di nuovo…* rifà il login dell'account scelto. L'email dell'account in uso si vede nell'elenco. Vedi [[Assistente|Assistente#più-account-claude-code]].
+
 ### "Claude Code si è chiuso senza rispondere"
-Di solito il login è scaduto: apri un terminale, avvia `claude` e rifai il login, poi premi di nuovo **Prova connessione**.
+Di solito il login è scaduto: apri un terminale, avvia `claude` e rifai il login, poi premi di nuovo **Prova connessione**. Se usi un account diverso dal predefinito, premi invece **Accedi di nuovo…** sotto Claude Code.
 
 ### L'assistente non ha letto tutto il file
 Con file molto lunghi il pannello *Chiedi all'assistente* legge i passaggi che contengono le parole della domanda e la parte intorno al cursore. Per farti rispondere su un punto preciso, usa parole che compaiono nel testo, metti una frase "tra virgolette" oppure **seleziona** la parte che ti interessa.
