@@ -88,3 +88,8 @@ Incolla nel pannello l'indirizzo di una pagina (`https://…` oppure `www.…`):
 La prima volta che usi un servizio in rete (Claude, Claude Code o un servizio compatibile OpenAI) CorbolPad chiede conferma prima di inviare il testo. Viene inviato solo il testo su cui lavora l'assistente e le domande che scrivi, e valgono le condizioni di quel servizio. Con l'assistente locale il testo non esce dal PC: Internet serve solo per scaricare il modello e llama.cpp.
 
 Le pagine web le scarica CorbolPad dal tuo PC, solo quando incolli un indirizzo nel pannello; al sito non viene inviato nulla di tuo. Con un servizio in rete, il testo della pagina viene poi inviato a quel servizio come il resto della domanda.
+
+## Memoria (tutte le app Corbol)
+*Dalla 1.10.1.* Nelle impostazioni dell'assistente la casella **Ricorda le risposte e riusale senza richiederle all'IA** accende o spegne la memoria. È una sola per tutte le app e tutti i servizi, ed è accesa all'inizio.
+
+Per ora la usa soltanto la scheda Lisp di **CorbolPrompt**, con `(know "domanda")`: CorbolPad non salva e non riusa risposte. Le risposte restano su questo PC, in file leggibili (`%LOCALAPPDATA%\Corbol\brain`); password e chiavi riconosciute non si salvano. Spegnerla non cancella niente. Vedi [la memoria](https://github.com/corbolma/CorbolPrompt/wiki/Lisp#la-memoria) nella wiki di CorbolPrompt.

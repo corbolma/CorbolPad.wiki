@@ -88,3 +88,8 @@ Paste the address of a page in the panel (`https://…` or `www.…`):
 The first time you use an online service (Claude, Claude Code or an OpenAI-compatible service) CorbolPad asks for confirmation before sending the text. Only the text the assistant works on and the questions you write are sent, and that service's terms apply. With the local assistant the text does not leave the PC: the Internet is needed only to download the model and llama.cpp.
 
 Web pages are downloaded by CorbolPad from your PC, only when you paste an address in the panel; nothing of yours is sent to the site. With an online service, the text of the page is then sent to that service like the rest of the question.
+
+## Memory (all Corbol apps)
+*Since 1.10.1.* In the assistant settings the box **Remember the answers and reuse them without asking the AI again** turns the memory on or off. There is one switch for all the apps and services, and it is on at first.
+
+For now only **CorbolPrompt**'s Lisp tab uses it, with `(know "question")`: CorbolPad neither saves nor reuses answers. The answers stay on this PC, in readable files (`%LOCALAPPDATA%\Corbol\brain`); recognized passwords and keys are not saved. Turning it off deletes nothing. See [the memory](https://github.com/corbolma/CorbolPrompt/wiki/Lisp-guide#the-memory) in CorbolPrompt's wiki.
